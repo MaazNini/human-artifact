@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Brick to Pocket: The Rise of the Cell Phone</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 55px 20px 45px;
+    }
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 2.5rem;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 700px;
+      font-size: 1.05rem;
+    }
+    .intro {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .timeline {
+      position: relative;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #9ca3af;
+      transform: translateX(-50%);
+    }
+    .event {
+      position: relative;
+      width: 50%;
+      padding: 15px 35px;
+      margin-bottom: 25px;
+    }
+    .event:nth-child(odd) { left: 0; text-align: right; }
+    .event:nth-child(even) { left: 50%; text-align: left; }
+    .dot {
+      position: absolute;
+      top: 28px;
+      width: 18px;
+      height: 18px;
+      background: #374151;
+      border-radius: 50%;
+      border: 4px solid #f4f6f8;
+      z-index: 2;
+    }
+    .event:nth-child(odd) .dot { right: -9px; }
+    .event:nth-child(even) .dot { left: -9px; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+    .year {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+    .more {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
+    }
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      background: #374151;
+      color: white;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    button:hover { opacity: 0.85; }
+    .sources {
+      max-width: 850px;
+      margin: 50px auto;
+      padding: 25px 20px 50px;
+      border-top: 2px solid #d1d5db;
+    }
+    .sources h2 { margin-top: 0; }
+    .sources a {
+      color: #1d4ed8;
+      word-break: break-word;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #1f2937;
+      color: white;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 700px) {
+      header h1 { font-size: 2rem; }
+      .timeline::before { left: 18px; }
+      .event, .event:nth-child(even), .event:nth-child(odd) {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding-left: 55px;
+        padding-right: 5px;
+      }
+      .event:nth-child(odd) .dot,
+      .event:nth-child(even) .dot {
+        left: 9px;
+        right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>From Brick to Pocket</h1>
+  <p>How the cell phone started as a large, expensive device and became part of everyday life.</p>
+</header>
+
+<section class="intro">
+  <p>
+    Cell phones did not become part of daily life overnight. They developed through many years
+    of research, smaller technology, better networks, and new ways for people to use them.
+    Click each event below to learn more.
+  </p>
+</section>
+
+<main class="timeline">
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">1973</div>
+      <h2>The First Handheld Call</h2>
+      <p>Motorola engineer Martin Cooper made the first known call from a handheld cell phone.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        The phone was a Motorola DynaTAC. It was large and heavy compared with phones today,
+        but it showed that a phone could be carried instead of staying in one place.
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">1983–1984</div>
+      <h2>Cell Phones Reach the Public</h2>
+      <p>The first commercial handheld cellular phone became available.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        The Motorola DynaTAC 8000X was expensive and bulky. It was more of a luxury item
+        than something most people used every day.
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">1992–1996</div>
+      <h2>Texting and Smaller Phones</h2>
+      <p>Phones became smaller, and texting started changing how people communicated.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        The first SMS text message was sent in 1992. During the 1990s, mobile phones also
+        became smaller and more practical for more people.
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">1994</div>
+      <h2>The First Smartphone</h2>
+      <p>The IBM Simon combined phone features with other digital tools.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        The IBM Simon included features such as a touchscreen, email, fax, an address book,
+        and an alarm clock. It showed that a phone could become more than a device for calls.
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">2007–2008</div>
+      <h2>The Smartphone Changes</h2>
+      <p>The iPhone and the App Store helped make smartphones useful for many different tasks.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        The iPhone arrived in 2007, and the App Store followed in 2008. Phones could now
+        combine communication with apps, internet access, maps, entertainment, and many
+        other activities.
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">2010s</div>
+      <h2>The Phone Becomes Everyday Technology</h2>
+      <p>Smartphones became a normal part of everyday life for many people.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        Phones became smaller and more powerful while mobile networks improved. People
+        increasingly used phones for communication, information, pictures, navigation,
+        entertainment, and many other daily tasks.
+      </div>
+    </div>
+  </div>
+
+  <div class="event">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="year">Today</div>
+      <h2>More Than a Phone</h2>
+      <p>The smartphone is now part of how many people communicate, work, learn, and get information.</p>
+      <button onclick="toggleInfo(this)">Learn more</button>
+      <div class="more">
+        The technology has changed from a device mainly used for calling into a small computer
+        that people carry with them. This is an example of how a technology can become so common
+        that people may stop noticing how much it changes everyday life.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <p>
+    Smithsonian Magazine, “From ‘the Brick’ to the iPhone, the Cellphone Celebrates 50 Years”<br>
+    <a href="https://www.smithsonianmag.com/innovation/from-the-brick-to-the-iphone-the-cellphone-celebrates-50-years-180981910/" target="_blank">
+      Smithsonian Magazine
+    </a>
+  </p>
+  <p>
+    Smithsonian Magazine, “The First Mobile Phone Call Was Made 75 Years Ago”<br>
+    <a href="https://www.smithsonianmag.com/innovation/first-mobile-phone-call-was-made-75-years-ago-180978003/" target="_blank">
+      Smithsonian Magazine
+    </a>
+  </p>
+  <p>
+    HISTORY, “The Stunning Evolution of the Telephone Since 1876”<br>
+    <a href="https://www.history.com/articles/phone-history" target="_blank">
+      HISTORY
+    </a>
+  </p>
+  <p>
+    Smithsonian Magazine, “How Text Messaging Took Over the Way We Talk”<br>
+    <a href="https://www.smithsonianmag.com/innovation/text-messaging-took-over-way-we-talk-180985964/" target="_blank">
+      Smithsonian Magazine
+    </a>
+  </p>
+</section>
+
+<footer>
+  Human Artifact Project · Interactive Infographic
+</footer>
+
+<script>
+  function toggleInfo(button) {
+    const info = button.nextElementSibling;
+    if (info.style.display === "block") {
+      info.style.display = "none";
+      button.textContent = "Learn more";
+    } else {
+      info.style.display = "block";
+      button.textContent = "Show less";
+    }
+  }
+</script>
+
+</body>
+</html>
