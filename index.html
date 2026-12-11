@@ -1,312 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172b3a">
-  <title>Learning With AI vs. Learning on Your Own</title>
-  <style>
-    :root {
-      --ink: #1e2935;
-      --muted: #617080;
-      --navy: #172b3a;
-      --blue: #315f7d;
-      --blue-light: #eaf2f7;
-      --paper: #ffffff;
-      --background: #f3f6f7;
-      --line: #dce5e9;
-      --green: #2f705c;
-      --shadow: 0 12px 32px rgba(25, 47, 61, .07);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--background);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
-    }
-    header {
-      padding: 76px 22px 68px;
-      color: white;
-      text-align: center;
-      background: linear-gradient(135deg, #172b3a, #315f7d);
-    }
-    .eyebrow {
-      margin: 0 0 12px;
-      color: #c5dce9;
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    header h1 {
-      max-width: 780px;
-      margin: 0 auto 16px;
-      font-size: clamp(2rem, 5vw, 3.35rem);
-      line-height: 1.12;
-      letter-spacing: -.04em;
-    }
-    header p { max-width: 660px; margin: 0 auto; color: #e1ebf0; font-size: 1.08rem; }
-    .header-note { margin-top: 25px; color: #c5dce9; font-size: .9rem; }
-    main { width: min(960px, 91%); margin: 42px auto 64px; }
-    section { margin: 0 0 28px; }
-    .section-heading { margin-bottom: 18px; }
-    .section-heading h2, .panel h2 {
-      margin: 0 0 7px;
-      color: var(--navy);
-      font-size: 1.55rem;
-      letter-spacing: -.02em;
-    }
-    .section-heading p { margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .card, .panel {
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-    .card-tag {
-      display: inline-block;
-      margin-bottom: 13px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      color: var(--blue);
-      background: var(--blue-light);
-      font-size: .76rem;
-      font-weight: 700;
-    }
-    .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.2rem; }
-    .card p { margin: 0 0 13px; color: var(--muted); }
-    .card ul { margin: 10px 0 17px; padding-left: 20px; }
-    .card li { margin: 5px 0; }
-    button {
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 8px;
-      color: white;
-      background: var(--blue);
-      font-size: .96rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .18s ease, transform .18s ease;
-    }
-    button:hover { background: var(--navy); transform: translateY(-1px); }
-    button:focus-visible, textarea:focus-visible, input:focus-visible {
-      outline: 3px solid #86b9d4;
-      outline-offset: 3px;
-    }
-    .secondary-button { color: var(--blue); background: var(--blue-light); }
-    .secondary-button:hover { color: white; }
-    .extra { display: none; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
-    .extra p { margin: 0; }
-    .experiment { border-top: 4px solid var(--blue); }
-    .step-label {
-      margin: 0 0 7px;
-      color: var(--green);
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .question {
-      margin: 14px 0;
-      padding: 16px 18px;
-      border-radius: 10px;
-      background: #f0f5f7;
-      color: var(--navy);
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-    textarea {
-      display: block;
-      width: 100%;
-      min-height: 112px;
-      margin: 10px 0 14px;
-      padding: 13px;
-      border: 1px solid #cbd8df;
-      border-radius: 9px;
-      color: var(--ink);
-      background: white;
-      font: inherit;
-      resize: vertical;
-    }
-    .hint { color: var(--muted); font-size: .9rem; }
-    .ai-answer {
-      display: none;
-      margin-top: 18px;
-      padding: 18px;
-      border: 1px solid #c9dce7;
-      border-radius: 10px;
-      background: #f3f8fb;
-    }
-    .ai-answer h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.05rem; }
-    .ai-answer p { margin: 0; }
-    .reflection-options { display: grid; gap: 9px; margin: 16px 0; }
-    .reflection-options label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      cursor: pointer;
-    }
-    .reflection-options input { margin-top: 5px; accent-color: var(--blue); }
-    #response { min-height: 28px; margin: 14px 0 0; color: var(--green); font-weight: 700; }
-    .closing {
-      padding: 25px;
-      border-radius: 14px;
-      color: white;
-      background: var(--navy);
-    }
-    .closing h2 { margin: 0 0 8px; color: white; font-size: 1.35rem; }
-    .closing p { margin: 0; color: #dce7ed; }
-    footer { padding: 24px 15px; color: var(--muted); text-align: center; font-size: .88rem; }
-    @media (max-width: 650px) {
-      header { padding: 56px 20px; }
-      main { margin-top: 28px; }
-      .cards { grid-template-columns: 1fr; }
-      .card, .panel { padding: 20px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b3b">
+<title>The Learning Experiment | Humans & Technology</title>
+<style>
+:root{--ink:#1c2b36;--muted:#657681;--navy:#142b3b;--blue:#34718e;--pale:#eaf3f6;--paper:#fff;--bg:#f3f6f5;--line:#dce5e5;--green:#34765f;--gold:#d49a3a;--shadow:0 12px 34px #142b3b0d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+.topbar{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{width:min(1080px,92%);margin:auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:800;color:var(--navy);font-size:.92rem}.nav a{color:var(--muted);text-decoration:none;font-size:.86rem;margin-left:16px}.nav a:hover{color:var(--blue)}
+.progress-wrap{height:4px;background:#e7edef}.progress{height:4px;width:0;background:var(--green);transition:width .3s}
+.hero{padding:76px 20px 68px;text-align:center;color:white;background:radial-gradient(circle at 80% 20%,#477e91 0,transparent 32%),linear-gradient(135deg,#142b3b,#28536a)}
+.kicker{text-transform:uppercase;letter-spacing:.17em;color:#c5dce5;font-size:.76rem;font-weight:800}.hero h1{max-width:800px;margin:14px auto;font-size:clamp(2.3rem,6vw,4.3rem);line-height:1.06;letter-spacing:-.05em}.hero p{max-width:670px;margin:0 auto;color:#e0ebef;font-size:1.1rem}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+main{width:min(1000px,92%);margin:42px auto 70px}section{margin:0 0 30px;scroll-margin-top:85px}.intro{max-width:760px}.intro h2,.panel h2{margin:0 0 7px;color:var(--navy);font-size:1.65rem;letter-spacing:-.025em}.intro p,.sub{margin:0;color:var(--muted)}
+.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:25px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}.step{color:var(--green);font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--pale);color:var(--blue);font-size:.76rem;font-weight:800}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:750;font-size:.94rem;cursor:pointer;transition:.18s}button:hover{background:var(--navy);transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8bc2d6;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-light{background:var(--pale);color:var(--blue)}.btn-light:hover{color:white}.btn-quiet{background:transparent;color:var(--blue);border:1px solid var(--line)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card h3{margin:7px 0;color:var(--navy);font-size:1.13rem}.card p{margin:0;color:var(--muted)}.icon{font-size:1.6rem}.card ul{padding-left:20px;margin:12px 0 0}.card li{margin:5px 0}
+.mode-card{cursor:pointer;text-align:left;width:100%;height:100%;background:white;color:var(--ink);border:1px solid var(--line);padding:18px}.mode-card:hover{background:#f8fbfc;color:var(--ink);border-color:#8fb5c5}.mode-card.selected{border:2px solid var(--blue);background:#f0f7fa}.mode-card strong{display:block;color:var(--navy);font-size:1.02rem}.mode-card small{display:block;margin-top:5px;color:var(--muted);font-weight:400;line-height:1.5}.mode-result{margin-top:15px;padding:16px;border-radius:11px;background:#f2f7f7;border-left:4px solid var(--green)}.mode-result p{margin:4px 0 0}
+.question{margin:15px 0;padding:18px;border-radius:12px;background:#f0f5f7;color:var(--navy);font-size:1.13rem;font-weight:800}.answer-box{width:100%;min-height:105px;padding:13px;border:1px solid #cbd8dd;border-radius:10px;font:inherit;resize:vertical}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.hintbox,.feedback{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;background:#f3f8fa;border:1px solid #d8e8ee}.hintbox p,.feedback p{margin:0}.quiz-q{padding:17px 0;border-bottom:1px solid var(--line)}.quiz-q:last-child{border-bottom:0}.quiz-q h3{margin:0 0 10px;color:var(--navy);font-size:1.02rem}.answers{display:grid;gap:8px}.answer-option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.answer-option:has(input:checked){background:#eff6f8;border-color:#80aebe}.answer-option input{margin-top:6px;accent-color:var(--blue)}.result-score{font-size:1.25rem;font-weight:800;color:var(--green)}
+.scenario-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.scenario-tabs button[aria-pressed=true]{background:var(--navy)}.scenario{padding:17px;border-radius:11px;background:#f3f7f8}.scenario h3{margin:0 0 6px;color:var(--navy)}.scenario p{margin:0;color:var(--muted)}
+.reflection-options{display:grid;gap:9px;margin:15px 0}.reflection-options label{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.reflection-options input{margin-top:6px;accent-color:var(--blue)}
+.takeaway{padding:28px;border-radius:17px;background:var(--navy);color:white}.takeaway h2{margin:0 0 8px;font-size:1.5rem}.takeaway p{margin:0;color:#dce8ec}.footer{text-align:center;color:var(--muted);font-size:.86rem;padding:25px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.nav{padding:10px 0}.nav-links a{margin-left:8px;font-size:.78rem}.hero{padding:58px 18px}.panel{padding:19px}.panel-head{display:block}.panel-head .pill{margin-top:8px}}
+</style>
 </head>
 <body>
-  <header>
-    <p class="eyebrow">A human artifact · IDH3034</p>
-    <h1>Learning With AI vs. Learning on Your Own</h1>
-    <p>AI can make learning faster, but does getting an answer always mean we understand it?</p>
-    <div class="header-note">Explore both methods and try a short learning experiment.</div>
-  </header>
+<div class="topbar"><div class="nav"><div class="brand">THE LEARNING EXPERIMENT</div><div class="nav-links"><a href="#choose">Choose</a><a href="#challenge">Try it</a><a href="#quiz">Quiz</a><a href="#reflect">Reflect</a></div></div><div class="progress-wrap"><div class="progress" id="progress"></div></div></div>
+<header class="hero">
+ <div class="kicker">A Human Artifact · IDH3034</div>
+ <h1>Are we learning,<br>or just getting answers?</h1>
+ <p>AI is changing how we study, solve problems, and find information. But does using a tool always mean we understand more? Try the activities and decide for yourself.</p>
+ <div class="hero-actions"><button onclick="document.getElementById('choose').scrollIntoView()">Start exploring ↓</button><button class="btn-light" onclick="document.getElementById('reflect').scrollIntoView()">Jump to reflection</button></div>
+</header>
+<main>
+<section class="intro">
+ <span class="step">The big question</span><h2>Technology changes the process. What happens to the learner?</h2>
+ <p>There is nothing automatically wrong with using AI, and learning without it is not always better. The important question is whether we are using technology to help us think or allowing it to think instead of us.</p>
+</section>
+<section class="panel" id="choose">
+ <div class="panel-head"><div><div class="step">Activity 01 · Pick a path</div><h2>How would you rather learn?</h2><p class="sub">Choose a learning style to see how the experience changes.</p></div><span class="pill">No wrong choice</span></div>
+ <div class="grid3">
+  <button class="mode-card" data-mode="ai" aria-pressed="false"><span class="icon">🤖</span><strong>AI assistant</strong><small>Get explanations, examples, and hints right away.</small></button>
+  <button class="mode-card" data-mode="solo" aria-pressed="false"><span class="icon">🧠</span><strong>On my own</strong><small>Try, make mistakes, research, and figure it out.</small></button>
+  <button class="mode-card" data-mode="mix" aria-pressed="true"><span class="icon">⚖️</span><strong>A mix of both</strong><small>Think first, then use AI to check and improve your understanding.</small></button>
+ </div>
+ <div class="mode-result" id="mode-result" aria-live="polite"><strong>A balanced approach</strong><p>Try the problem yourself first. Then use AI as a tutor: ask it to explain what you missed, challenge your reasoning, and give you another example.</p></div>
+</section>
+<section class="panel" id="challenge">
+ <div class="panel-head"><div><div class="step">Activity 02 · Learning challenge</div><h2>Think first. Then get a hint.</h2><p class="sub">Try this short question before revealing the explanation.</p></div><span class="pill">Your turn</span></div>
+ <div class="question">Why do we have different seasons on Earth?</div>
+ <label for="my-answer"><strong>What do you think? Write a few words.</strong></label>
+ <textarea class="answer-box" id="my-answer" placeholder="I think seasons happen because..."></textarea>
+ <div class="row-actions"><button id="hint-btn">Give me a hint</button><button id="explain-btn">Reveal the explanation</button><span class="hint" id="saved-status" aria-live="polite">Your answer stays on this page.</span></div>
+ <div class="hintbox" id="hint-box"><p><strong>Hint:</strong> Think about the angle of Earth's axis and how directly sunlight reaches a place during different parts of the year.</p></div>
+ <div class="feedback" id="explanation"><p><strong>One explanation:</strong> Earth is tilted as it travels around the Sun. When your hemisphere tilts toward the Sun, sunlight is more direct and days are longer, so temperatures are generally warmer. When it tilts away, sunlight is less direct and days are shorter. Earth's tilt—not simply its distance from the Sun—is the main reason for the seasons.</p></div>
+</section>
+<section class="panel" id="quiz">
+ <div class="panel-head"><div><div class="step">Activity 03 · Quick knowledge check</div><h2>Can you spot the better learning habit?</h2><p class="sub">Answer all three questions and check your score.</p></div><span class="pill">3 questions</span></div>
+ <div class="quiz-q"><h3>1. What is a useful way to use AI for school?</h3><div class="answers">
+  <label class="answer-option"><input type="radio" name="q1" value="a"> Copy its answer without reading it.</label>
+  <label class="answer-option"><input type="radio" name="q1" value="b"> Ask it to explain an idea, then check that you understand.</label>
+  <label class="answer-option"><input type="radio" name="q1" value="c"> Let it make every decision for you.</label>
+ </div><div class="feedback" id="fb1"></div></div>
+ <div class="quiz-q"><h3>2. Why can solving a problem yourself be valuable?</h3><div class="answers">
+  <label class="answer-option"><input type="radio" name="q2" value="a"> It always gives the fastest answer.</label>
+  <label class="answer-option"><input type="radio" name="q2" value="b"> It means you never make mistakes.</label>
+  <label class="answer-option"><input type="radio" name="q2" value="c"> It gives you practice thinking and working through challenges.</label>
+ </div><div class="feedback" id="fb2"></div></div>
+ <div class="quiz-q"><h3>3. AI gives you a fact you have never heard before. What should you do?</h3><div class="answers">
+  <label class="answer-option"><input type="radio" name="q3" value="a"> Accept it immediately because AI sounds confident.</label>
+  <label class="answer-option"><input type="radio" name="q3" value="b"> Check it with reliable sources and ask how it is supported.</label>
+  <label class="answer-option"><input type="radio" name="q3" value="c"> Share it before checking.</label>
+ </div><div class="feedback" id="fb3"></div></div>
+ <div class="row-actions"><button id="grade-quiz">Check my answers</button><button class="btn-quiet" id="reset-quiz">Try again</button></div>
+ <div class="feedback" id="quiz-result" aria-live="polite"></div>
+</section>
+<section class="panel" id="scenarios">
+ <div class="panel-head"><div><div class="step">Activity 04 · Real-life choices</div><h2>What would you do?</h2><p class="sub">Explore how the way we use AI can change the outcome.</p></div></div>
+ <div class="scenario-tabs"><button data-scenario="homework" aria-pressed="true">Homework</button><button data-scenario="newskill" aria-pressed="false">Learning a skill</button><button data-scenario="news" aria-pressed="false">Online information</button></div>
+ <div class="scenario" id="scenario-content" aria-live="polite"><h3>You have a difficult homework question.</h3><p><strong>Shortcut:</strong> Ask AI for the final answer and submit it. You finish faster, but may not know how to solve a similar question later.</p><p style="margin-top:10px"><strong>Learning move:</strong> Try it first, then ask AI to explain the step where you got stuck. You stay involved in the thinking.</p></div>
+</section>
+<section class="panel" id="reflect">
+ <div class="panel-head"><div><div class="step">Activity 05 · Your reflection</div><h2>What did this experiment show you?</h2><p class="sub">There is no perfect answer. Choose the statement that comes closest to your opinion.</p></div><span class="pill">Your perspective</span></div>
+ <div class="reflection-options">
+  <label><input type="radio" name="reflection" value="AI helps me learn when I use it to explain ideas, not just give me answers."> AI helps me learn when I use it to explain ideas, not just give me answers.</label>
+  <label><input type="radio" name="reflection" value="Learning on my own is important because I need to practice thinking for myself."> Learning on my own is important because I need to practice thinking for myself.</label>
+  <label><input type="radio" name="reflection" value="A combination of AI and independent learning gives me the best balance."> A combination of AI and independent learning gives me the best balance.</label>
+  <label><input type="radio" name="reflection" value="I am still figuring out when AI helps and when it gets in the way."> I am still figuring out when AI helps and when it gets in the way.</label>
+ </div>
+ <label for="reason"><strong>Why do you feel this way? (Optional)</strong></label><textarea class="answer-box" id="reason" placeholder="I think this because..."></textarea>
+ <button id="make-reflection">Create my reflection</button>
+ <div class="feedback" id="reflection-result" aria-live="polite"></div>
+</section>
+<section class="takeaway"><div class="step" style="color:#a9d6c4">The main idea</div><h2>AI should be a tool, not a replacement for thinking.</h2><p>My view is that AI can make learning easier and open up new ways to understand things. But if we use it for every answer, we can miss the process of questioning, making mistakes, and figuring things out. The goal should not be to avoid technology. It should be to use it without losing our curiosity and ability to think for ourselves.</p></section>
+</main>
+<footer class="footer">Human Artifact project · IDH3034 · Humans in the Age of Bots</footer>
+<script>
+const progress=document.getElementById('progress');
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?(scrollY/max)*100:0)+'%'}
+addEventListener('scroll',updateProgress);addEventListener('resize',updateProgress);updateProgress();
 
-  <main>
-    <section aria-labelledby="two-ways">
-      <div class="section-heading">
-        <h2 id="two-ways">Two ways to learn</h2>
-        <p>Technology is changing how people find information and understand new ideas. Both approaches have benefits, but they are not exactly the same.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <span class="card-tag">Fast help and guidance</span>
-          <h3>Learning With AI</h3>
-          <p>AI can explain difficult topics, give examples, and help people when they get stuck.</p>
-          <ul>
-            <li>Can explain an idea in different ways.</li>
-            <li>Can give quick feedback and examples.</li>
-            <li>Can save time when researching.</li>
-          </ul>
-          <button type="button" class="toggle secondary-button" aria-expanded="false" aria-controls="ai-extra">Learn more</button>
-          <div class="extra" id="ai-extra">
-            <p>AI is most useful when we ask questions and use its response to understand something. If we only copy an answer, we might complete the work without learning much from it.</p>
-          </div>
-        </article>
-        <article class="card">
-          <span class="card-tag">Practice and discovery</span>
-          <h3>Learning on Your Own</h3>
-          <p>Learning independently means researching, practicing, making mistakes, and finding answers yourself.</p>
-          <ul>
-            <li>Builds problem-solving skills.</li>
-            <li>Gives you time to think through ideas.</li>
-            <li>Can help you remember what you discover.</li>
-          </ul>
-          <button type="button" class="toggle secondary-button" aria-expanded="false" aria-controls="own-extra">Learn more</button>
-          <div class="extra" id="own-extra">
-            <p>Learning alone can take longer, and sometimes it is frustrating when you cannot find the answer. But working through a problem can make the final understanding feel more meaningful.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+const modeCopy={
+ ai:['Learning with an AI assistant','You get quick support and can ask follow-up questions. The risk is accepting the answer without checking it or doing any thinking yourself.'],
+ solo:['Learning independently','You do the searching and problem-solving. It can take longer, but you get practice building your own understanding and noticing what you do not know.'],
+ mix:['A balanced approach','Try the problem yourself first. Then use AI as a tutor: ask it to explain what you missed, challenge your reasoning, and give you another example.']
+};
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')});
+ btn.classList.add('selected');btn.setAttribute('aria-pressed','true');
+ const [title,body]=modeCopy[btn.dataset.mode];document.getElementById('mode-result').innerHTML='<strong>'+title+'</strong><p>'+body+'</p>';
+}));
+document.querySelector('[data-mode="mix"]').classList.add('selected');
 
-    <section class="panel" aria-labelledby="compare-title">
-      <div class="section-heading">
-        <h2 id="compare-title">Compare the experience</h2>
-        <p>Imagine you are trying to answer this question: <strong>Why do we have different seasons?</strong></p>
-      </div>
-      <div class="cards">
-        <article class="card" style="box-shadow:none;background:#f8fafb;">
-          <h3>With AI</h3>
-          <p>You could ask an AI tool to explain seasons in simple words, create a diagram, or give you an example.</p>
-          <p class="hint">The answer comes quickly, but you still need to think about whether it makes sense.</p>
-        </article>
-        <article class="card" style="box-shadow:none;background:#f8fafb;">
-          <h3>On your own</h3>
-          <p>You could read a science textbook, study a diagram of Earth, and work out how its tilt changes the sunlight each hemisphere receives.</p>
-          <p class="hint">It may take longer, but you practice finding and understanding the answer yourself.</p>
-        </article>
-      </div>
-    </section>
+document.getElementById('hint-btn').addEventListener('click',()=>{document.getElementById('hint-box').style.display='block'});
+document.getElementById('explain-btn').addEventListener('click',()=>{document.getElementById('explanation').style.display='block';document.getElementById('explanation').scrollIntoView({behavior:'smooth',block:'nearest'})});
 
-    <section class="panel experiment" aria-labelledby="experiment-title">
-      <p class="step-label">Try it yourself · Step 1</p>
-      <h2 id="experiment-title">Before you ask AI</h2>
-      <p>Take a moment to answer the question in your own words. It is okay if you are not completely sure. The point is to see what you already understand.</p>
-      <div class="question">Why is it warmer in summer and colder in winter?</div>
-      <label for="own-answer"><strong>Your answer:</strong></label>
-      <textarea id="own-answer" placeholder="Write what you think causes the seasons..."></textarea>
-      <p class="hint">Tip: Think about Earth's position and how sunlight reaches different parts of the planet.</p>
-      <button type="button" id="reveal">Show an AI explanation</button>
+const scenarios={
+ homework:['You have a difficult homework question.','<strong>Shortcut:</strong> Ask AI for the final answer and submit it. You finish faster, but may not know how to solve a similar question later.<br><br><strong>Learning move:</strong> Try it first, then ask AI to explain the step where you got stuck. You stay involved in the thinking.'],
+ newskill:['You want to learn how to play a song or code a simple website.','<strong>Shortcut:</strong> Ask AI to do the whole thing. You get a finished result, but may not know how it works.<br><br><strong>Learning move:</strong> Build a small part yourself, ask AI for feedback, and then make the next part. You learn by doing.'],
+ news:['You see a surprising claim online.','<strong>Shortcut:</strong> Believe an AI summary or a post because it sounds convincing. False information can spread quickly this way.<br><br><strong>Learning move:</strong> Check the original source, compare reliable information, and ask what evidence supports the claim.']
+};
+document.querySelectorAll('[data-scenario]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ const [title,body]=scenarios[btn.dataset.scenario];document.getElementById('scenario-content').innerHTML='<h3>'+title+'</h3><p>'+body+'</p>';
+}));
 
-      <div class="ai-answer" id="ai-answer" aria-live="polite">
-        <p class="step-label">Step 2 · Sample AI explanation</p>
-        <h3>Why seasons happen</h3>
-        <p>Earth is tilted as it travels around the Sun. When your part of Earth is tilted toward the Sun, it gets more direct sunlight and longer days, which usually makes it warmer. When it is tilted away, sunlight is less direct and days are shorter, which usually makes it colder. Seasons are mainly caused by Earth's tilt, not because Earth is much closer to or farther from the Sun.</p>
-        <p class="hint" style="margin-top:10px;">This is an example of the kind of explanation an AI tool might provide. You should still check information and make sure you understand it.</p>
-      </div>
-    </section>
+const correct={q1:'b',q2:'c',q3:'b'};
+const explanations={
+ q1:'AI is most useful when it helps you understand and explore an idea.',
+ q2:'Working through challenges gives you practice and helps build problem-solving skills.',
+ q3:'AI can make mistakes. Check important claims with trustworthy sources.'
+};
+document.getElementById('grade-quiz').addEventListener('click',()=>{
+ let score=0,answered=0;
+ Object.keys(correct).forEach((q,i)=>{
+  const chosen=document.querySelector('input[name="'+q+'"]:checked');const box=document.getElementById('fb'+(i+1));
+  box.style.display='block';
+  if(!chosen){box.innerHTML='<p>Please answer this question.</p>';return}
+  answered++;const right=chosen.value===correct[q];if(right)score++;
+  box.innerHTML='<p><strong>'+(right?'Correct!':'Not quite.')+'</strong> '+explanations[q]+'</p>';
+ });
+ const result=document.getElementById('quiz-result');result.style.display='block';
+ result.innerHTML=answered<3?'<p>Please answer all three questions to see your score.</p>':'<p class="result-score">You got '+score+' out of 3!</p><p>'+(score===3?'Great work. You are thinking about how to use technology carefully.':'Keep exploring. The goal is not just to get answers, but to understand how and when to use them.')+'</p>';
+});
+document.getElementById('reset-quiz').addEventListener('click',()=>{
+ document.querySelectorAll('input[name^="q"]').forEach(i=>i.checked=false);
+ document.querySelectorAll('[id^="fb"]').forEach(b=>{b.style.display='none';b.innerHTML=''});
+ const result=document.getElementById('quiz-result');result.style.display='none';result.innerHTML='';
+});
 
-    <section class="panel" aria-labelledby="reflection-title">
-      <p class="step-label">Step 3 · Think about your experience</p>
-      <h2 id="reflection-title">Did you actually learn something?</h2>
-      <p>After reading the explanation, compare it with the answer you wrote. What describes your experience best?</p>
-      <div class="reflection-options">
-        <label><input type="radio" name="choice" value="I understood the topic better after seeing the explanation."> I understood the topic better after seeing the explanation.</label>
-        <label><input type="radio" name="choice" value="I already understood most of it by thinking through the question myself."> I already understood most of it by thinking through the question myself.</label>
-        <label><input type="radio" name="choice" value="The explanation helped, but I still need to practice or research more."> The explanation helped, but I still need to practice or research more.</label>
-        <label><input type="radio" name="choice" value="I mostly got an answer, but I am not sure I could explain it myself yet."> I mostly got an answer, but I am not sure I could explain it myself yet.</label>
-      </div>
-      <button type="button" id="submit">Submit my reflection</button>
-      <p id="response" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="closing">
-      <h2>My takeaway</h2>
-      <p>I think AI can be a useful tool for learning, but it should not do all the thinking for us. The important part is how we use it. If we depend on it for every answer, we might miss the chance to solve problems and build our own understanding. A balance between using technology and thinking for ourselves may be the best way forward.</p>
-    </section>
-  </main>
-
-  <footer>Human Artifact project · IDH3034 · Humans in the Age of Bots</footer>
-
-  <script>
-    document.querySelectorAll(".toggle").forEach(function(button) {
-      button.addEventListener("click", function() {
-        const panel = document.getElementById(button.getAttribute("aria-controls"));
-        const isOpen = panel.style.display === "block";
-        panel.style.display = isOpen ? "none" : "block";
-        button.setAttribute("aria-expanded", String(!isOpen));
-        button.textContent = isOpen ? "Learn more" : "Show less";
-      });
-    });
-
-    document.getElementById("reveal").addEventListener("click", function() {
-      const answer = document.getElementById("own-answer").value.trim();
-      const aiPanel = document.getElementById("ai-answer");
-      aiPanel.style.display = "block";
-      this.textContent = "Explanation shown";
-      this.disabled = true;
-      if (!answer) {
-        document.getElementById("own-answer").focus();
-      }
-    });
-
-    document.getElementById("submit").addEventListener("click", function() {
-      const selected = document.querySelector('input[name="choice"]:checked');
-      const response = document.getElementById("response");
-      response.textContent = selected
-        ? "Your reflection: " + selected.value + " Remember, getting an answer and understanding an idea are not always the same thing."
-        : "Please choose the answer that best describes your experience.";
-    });
-  </script>
+document.getElementById('make-reflection').addEventListener('click',()=>{
+ const choice=document.querySelector('input[name="reflection"]:checked');
+ const reason=document.getElementById('reason').value.trim();
+ const box=document.getElementById('reflection-result');box.style.display='block';
+ if(!choice){box.innerHTML='<p>Please choose the statement that best matches your opinion first.</p>';return}
+ const paragraph='After trying these activities, I think '+choice.value+(reason?' I feel this way because '+reason:'');
+ box.innerHTML='<p><strong>Your reflection</strong></p><p id="reflection-text"></p><button class="btn-light" id="copy-reflection" style="margin-top:12px">Copy reflection</button><span id="copy-status" class="hint" style="margin-left:10px"></span>';
+ document.getElementById('reflection-text').textContent=paragraph;
+ document.getElementById('copy-reflection').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(paragraph);document.getElementById('copy-status').textContent='Copied!'}
+  catch(e){document.getElementById('copy-status').textContent='Select the reflection text to copy it.'}
+ });
+});
+</script>
 </body>
 </html>
